@@ -95,11 +95,11 @@ listarProjetos();
 #### Contas de Faturamento
 - Listar contas de faturamento
 ```bash
-gcloud beta billing accounts list --filter="open=true"
+gcloud billing accounts list --filter="open=true"
 ```
 - Vincular o projeto a uma conta de cobrança (obtida acima)
 ```bash
-gcloud beta billing projects link app-project-$USER --billing-account=<OBTIDA_ACIMA>
+gcloud billing projects link app-project-$USER --billing-account=<OBTIDA_ACIMA>
 ```
 - Remover um projeto e todos os seus componentes
 ```bash
@@ -126,7 +126,7 @@ gcloud compute regions list
 gcloud compute zones list
 gcloud compute firewall-rules list --filter="NETWORK:'default' AND ALLOW:'icmp'"
 ```
-- Para definir uma *zone*
+- Para definir uma *region*
 ```bash
 gcloud config set compute/region REGION
 ```
@@ -134,7 +134,7 @@ gcloud config set compute/region REGION
 - Úteis para referenciar valores a serem utilizados em *scripts*
 ```bash
 export PROJECT_ID=$(gcloud config get-value project)
-export ZONE=$(gcloud config get-value compute/zone)
+export ZONE=$(gcloud config get-value compute/region)
 
 echo $PROJECT_ID
 echo $ZONE
